@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+Backend/twiggy.db
+node_modules/
+dist/
+evaluations/evaluation_report.json
+evaluations/evaluation_results.csv

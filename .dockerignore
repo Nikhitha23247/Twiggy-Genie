@@ -1,0 +1,10 @@
+.git
+.venv
+__pycache__
+*.pyc
+.env
+Backend/twiggy.db
+genie_frontend/node_modules
+genie_frontend/dist
+evaluations/evaluation_report.json
+evaluations/evaluation_results.csv

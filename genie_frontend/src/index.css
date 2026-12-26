@@ -1,0 +1,459 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #fff8f0;
+  color: #333;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+/* Navigation */
+.navbar {
+  background: #e65c00;
+  color: white;
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 65px 20px;
+  background: #ffead5;
+}
+
+.hero h1 {
+  color: #d94f00;
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  margin-bottom: 25px;
+}
+
+.hero input[type="text"] {
+  width: 90%;
+  max-width: 550px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 25px;
+  font-size: 16px;
+  outline: none;
+}
+
+/* Main restaurant section */
+.restaurant-section {
+  padding: 40px 6%;
+}
+
+.restaurant-section > h2 {
+  font-size: 28px;
+  color: #d94f00;
+}
+
+.subtitle {
+  margin-top: 10px;
+  color: #777;
+}
+
+.count {
+  margin: 25px 0 15px;
+  color: #666;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.filters select {
+  padding: 12px 18px;
+  border: 1px solid #e65c00;
+  border-radius: 20px;
+  background: white;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.filters select:focus {
+  outline: 2px solid #ffb477;
+}
+
+.vegetarian-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background: white;
+  border: 1px solid #e65c00;
+  border-radius: 20px;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.vegetarian-filter input {
+  accent-color: #269b50;
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+}
+
+/* Allergen section */
+.allergen-section {
+  margin: 30px auto 0;
+  max-width: 850px;
+}
+
+.allergen-section h3 {
+  color: #d94f00;
+  margin-bottom: 10px;
+}
+
+.allergen-options {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+/* Restaurant cards grid */
+.restaurant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+.restaurant-item {
+  min-width: 0;
+}
+
+.restaurant-card {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s;
+  height: 100%;
+}
+
+.restaurant-card:hover {
+  transform: translateY(-5px);
+}
+
+.food-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  background: #f2e6dc;
+}
+
+.card-content {
+  padding: 18px;
+}
+
+.card-content h3 {
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.card-content p {
+  margin-bottom: 9px;
+  color: #666;
+}
+
+.rating {
+  color: #e65c00;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+/* Buttons */
+.view-menu-button,
+.recommend-button {
+  background: #e65c00;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 22px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 15px;
+  transition: background 0.2s;
+}
+
+.view-menu-button {
+  width: 100%;
+}
+
+.view-menu-button:hover,
+.recommend-button:hover {
+  background: #c94e00;
+}
+
+.recommend-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Selected restaurant area */
+.selected-restaurant-area {
+  width: 100%;
+  margin: 20px 0 35px;
+  scroll-margin-top: 20px;
+}
+
+.selected-restaurant-card {
+  width: 100%;
+  max-width: 360px;
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.selected-restaurant-card .restaurant-card {
+  height: auto;
+}
+
+.selected-close-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #444;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+.selected-close-button:hover,
+.close-button:hover {
+  background: #222;
+}
+
+/* Full-width menu panel */
+.menu-section {
+  width: 100%;
+  padding: 30px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.08);
+  scroll-margin-top: 20px;
+}
+
+.menu-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.menu-heading h2,
+.recommendation-area h2 {
+  color: #d94f00;
+  margin-bottom: 10px;
+}
+
+.menu-heading p {
+  color: #777;
+}
+
+.close-button {
+  background: #444;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Dish cards - Desktop: 3 columns */
+.dish-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+  width: 100%;
+}
+
+.dish-card {
+  min-width: 0;
+  width: 100%;
+  background: white;
+  padding: 20px;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  overflow-wrap: anywhere;
+}
+
+.dish-card h3 {
+  color: #d94f00;
+  margin-bottom: 12px;
+}
+
+.dish-card p {
+  color: #555;
+  margin-bottom: 10px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* Recommendation area */
+.recommendation-area {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 2px solid #ffd0aa;
+}
+
+.recommendation-area > p {
+  color: #666;
+  margin: 12px 0;
+}
+
+.recommendation-count {
+  margin-top: 20px;
+  color: #d94f00;
+}
+
+.recommended-card {
+  border: 1px solid #e65c00;
+}
+
+.recommended-label {
+  display: inline-block;
+  color: #e65c00;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+/* Error messages */
+.error-message {
+  color: #c62828;
+  margin-top: 15px;
+}
+
+/* Tablet: 2 dish columns */
+@media (max-width: 900px) {
+  .dish-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .menu-section {
+    padding: 22px;
+  }
+}
+
+/* Mobile: 1 dish column */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .hero {
+    padding: 40px 15px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filters select,
+  .vegetarian-filter {
+    width: 100%;
+  }
+
+  .restaurant-section {
+    padding: 30px 4%;
+  }
+
+  .selected-restaurant-card {
+    max-width: 100%;
+  }
+
+  .menu-section {
+    padding: 16px;
+  }
+
+  .menu-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dish-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .dish-card {
+    padding: 16px;
+  }
+
+  .view-menu-button,
+  .recommend-button {
+    width: 100%;
+  }
+}
+.location-section {
+  margin: 20px 0;
+  text-align: center;
+}
+
+.location-button {
+  background: #198754;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.location-button:hover {
+  background: #146c43;
+}
+
+.location-button:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+.location-message {
+  margin-top: 10px;
+  font-size: 14px;
+}

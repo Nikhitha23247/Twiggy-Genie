@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: docker
+    plan: free
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: TWIGGY_SECRET_KEY
+        generateValue: true

@@ -1,0 +1,45 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap");
+
+:root { --brand: #e85d04; --brand-deep: #a63c00; --ink: #25170f; --muted: #6f5b4e; --line: #ecd9ca; --paper: #fffaf6; --card: #fff; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", system-ui, sans-serif; }
+#root { width: 100%; max-width: none; margin: 0; padding: 0; text-align: center; border: 0; }
+#root *, #root *::before, #root *::after { box-sizing: border-box; }
+#root h1, #root h2, #root h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -0.015em; }
+#root button, #root input, #root select { font: inherit; }
+#root :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+#root .navbar { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 14px max(20px, calc((100% - 1120px) / 2)); background: var(--brand); }
+#root .navbar h2 { margin: 0; color: #fff; }
+#root .navbar a { margin-left: 22px; color: #fff; font-weight: 600; text-decoration: none; }
+
+#root .genie-access-section { scroll-margin-top: 70px; padding: 56px 20px; background: var(--ink); color: #fff; }
+#root .genie-access-section > h2 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.7rem); color: #fff; }
+#root .genie-access-section > p { margin: 0 auto 28px; max-width: 60ch; color: #e9d8cc; }
+
+#root .auth-panel { max-width: 420px !important; margin: 0 auto 14px !important; padding: 24px !important; border: 0 !important; border-radius: 18px !important; background: var(--card); color: var(--ink); text-align: left; }
+#root .auth-panel > div { padding: 4px; border-radius: 12px; background: #f7ece3; gap: 4px !important; }
+#root .auth-panel > div button { flex: 1; padding: 9px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-weight: 600; cursor: pointer; }
+#root .auth-panel > div button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+#root .auth-panel input, #root .auth-panel select, #root .token-input { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+#root button[type="submit"], #root .genie-workspace > button { padding: 12px 22px; border: 0; border-radius: 10px; background: var(--brand-deep); color: #fff; font-weight: 600; cursor: pointer; }
+#root button:disabled { opacity: 0.55; cursor: not-allowed; }
+#root .token-input { max-width: 420px; }
+#root .genie-token-message { margin: 14px 0 0; font-size: 0.9rem; }
+
+#root .genie-workspace { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px; align-items: start; max-width: 1120px; margin: 0 auto; text-align: left; }
+#root .genie-workspace > * { width: 100%; max-width: none; margin: 0; color: var(--ink); }
+#root .genie-workspace > .genie-chat-section, #root .genie-workspace > .live-cart { overflow: hidden; border-radius: 18px; background: var(--card); }
+#root .genie-workspace > button { grid-column: 1 / -1; justify-self: end; width: auto; background: transparent; border: 1px solid #8a6f5e; color: #fff; }
+#root .genie-messages { height: 440px; overflow-y: auto; }
+#root .genie-message-content { white-space: pre-wrap; overflow-wrap: anywhere; }
+#root .genie-tool-item small { overflow-wrap: anywhere; }
+#root .genie-input-area { display: flex; gap: 8px; padding: 12px; }
+#root .genie-input-area input { flex: 1; min-width: 0; }
+
+#root .hero { scroll-margin-top: 60px; }
+#root .restaurant-card, #root .dish-card { border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: none; }
+#root .restaurant-card:hover { border-color: var(--brand); }
+
+@media (max-width: 800px) { #root .genie-workspace { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
