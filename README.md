@@ -237,8 +237,8 @@ Authentication is handled through the application's registration and login funct
 
 **Demo credentials:**
 
-- Username/Email: [Insert verified demo account]
-- Password: [Insert verified demo password]
+- Username/Email: nikhithakondra09@gmail.com
+- Password: Nikhitha
 
 Do not publish real personal account credentials.
 
@@ -262,8 +262,8 @@ If no demo account is configured, use the registration flow to create a test acc
 | Allergen validation | Implemented |
 | Budget validation | Implemented |
 | Order tracking | Implemented |
-| Automated evaluation | Requires final verification |
-| Complete end-to-end evaluation | Requires final verification |
+| Automated evaluation | Implemented |
+| Complete end-to-end evaluation | Implemented |
 
 Feature status should be updated if any functionality changes.
 
@@ -307,11 +307,11 @@ Deployment configuration:
 
 The live deployment URL:
 
-[INSERT YOUR RENDER LIVE URL]
+https://twiggy-genie-project-1gy9.onrender.com
 
 API documentation:
 
-[INSERT YOUR LIVE URL]/docs
+http://127.0.0.1:8000/docs
 
 ## 14. AI Usage Log
 
