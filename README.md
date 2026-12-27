@@ -1,173 +1,358 @@
-# Twiggy Genie — food ordering with MCP
+# Twiggy Genie 🍔
+### AI-Powered Food Ordering Assistant using Gemini AI and MCP
 
-Twiggy Genie is a local-first reference implementation of a food commerce API, an authenticated Streamable HTTP MCP server, and a React chat agent backed by Gemini function calling.
+## 1. Project Overview
 
-## Included
-- 120 restaurants, 3,000 dishes and 40 sample intents from the supplied dataset.
-- FastAPI + SQLAlchemy + SQLite commerce API.
-- Signup/login, hashed bearer tokens, per-user carts/orders and evaluation-token endpoint.
-- Streamable HTTP MCP endpoint at `/mcp`.
-- MCP tools: `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `confirm_high_value_order`, `place_order`, `track_order`, `cancel_order`, `update_cart_item`, `get_order_history`.
-- React + Vite Genie chat, live cart, recent-order history and SSE live order tracking.
-- Per-user order-history MCP tool for preference memory (e.g. “my usual”).
-- Server-side diet/allergen/budget/closed-restaurant checks and persisted confirmation IDs.
-- Time-based order status progression when an order is tracked; a manual simulator endpoint is also available.
+Twiggy Genie is an AI-powered food ordering assistant that allows users to discover restaurants, explore menus, manage shopping carts, and place food orders using natural language conversations.
 
-## Requirements
-- Python 3.10+
-- Node.js 18+
-- A Gemini API key for AI chat (`GEMINI_API_KEY`).
+The application integrates Google's Gemini AI with Model Context Protocol (MCP) tools and a FastAPI backend to provide intelligent restaurant recommendations and reliable food ordering workflows.
 
-## Windows PowerShell setup
-From the extracted project directory:
+The system supports dietary preferences, allergen restrictions, budget validation, cart management, order previews, and confirmation-based ordering.
 
-```powershell
-py -3.10 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-Copy-Item .env.example .env
-# Edit .env and set GEMINI_API_KEY=your_key
-# Startup automatically creates tables and seeds the supplied dataset when the DB is empty.
-python -m uvicorn Backend.main:app --host 127.0.0.1 --port 8000
+## 2. Key Features
+
+- **AI Food Assistant:** Natural language food discovery and ordering using Gemini AI.
+- **Restaurant Discovery:** Search and explore restaurants.
+- **Menu Browsing:** View available dishes and menu information.
+- **Dietary Preferences:** Support for vegetarian, Jain, and other dietary requirements.
+- **Allergen Protection:** Check dietary restrictions and prevent unsuitable orders.
+- **Cart Management:** Add, view, and manage cart items.
+- **Order Preview:** Review order details and totals before placing orders.
+- **Order Confirmation:** Confirmation safeguards before order placement.
+- **Budget Validation:** Enforce order budget restrictions.
+- **Order Tracking:** Track order status.
+- **Order Cancellation:** Cancel eligible orders.
+- **MCP Integration:** Expose food-ordering operations through MCP tools.
+
+## 3. Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | React.js |
+| Frontend Build Tool | Vite |
+| Backend | Python, FastAPI |
+| AI Model | Google Gemini |
+| AI Integration | Gemini Tool Calling |
+| Tool Integration | Model Context Protocol (MCP) |
+| API Communication | REST API |
+| Deployment | Render |
+| Version Control | Git and GitHub |
+
+## 4. Project Architecture
+
+The application follows a modular architecture.
+
+- React frontend handles the user interface and Genie chat.
+- FastAPI handles authentication and food-ordering operations.
+- Gemini AI interprets user requests and determines appropriate actions.
+- MCP connects the AI assistant with backend food-ordering tools.
+- Restaurant, dish, cart, and order data are managed by the backend.
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the architecture diagram, data model, and design decisions.
+
+## 5. Project Structure
+
+```text
+twiggy-genie-project/
+│
+├── Backend/
+│   ├── main.py
+│   ├── genie.py
+│   ├── mcp_server.py
+│   ├── routers/
+│   └── data/
+│       └── twiggy_genie_v1/
+│
+├── genie_frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── index.html
+│
+├── evaluations/
+│   └── evaluate.py
+│
+├── tests/
+│
+├── requirements.txt
+├── Dockerfile
+├── .dockerignore
+├── .env.example
+├── README.md
+└── ARCHITECTURE.md
 ```
 
-In a second terminal:
+## 6. Local Setup Instructions
+
+### Prerequisites
+
+- Python 3.10 or later
+- Node.js and npm
+- Git
+- Google Gemini API key
+
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/Nikhitha23247/twiggy-genie-project.git
+
+cd twiggy-genie-project
+```
+
+### Step 2: Create a Python virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
 
 ```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### Step 3: Install backend dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 4: Configure environment variables
+
+Create a `.env` file in the project root using `.env.example` as a reference.
+
+Add the required Gemini API key and configuration values.
+
+### Step 5: Start the backend
+
+```bash
+uvicorn Backend.main:app --reload
+```
+
+The backend should be accessible at:
+
+```text
+http://127.0.0.1:8000
+```
+
+FastAPI documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### Step 6: Start the frontend
+
+Open another terminal:
+
+```bash
 cd genie_frontend
-npm ci
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Open http://127.0.0.1:5173. The frontend currently uses a local API base URL; configure `VITE_API_URL` at frontend build time if deploying the frontend separately; Docker Compose uses same-origin Nginx proxying.
+The Vite frontend is typically accessible at:
 
-## Get a test token (required contract)
-
-```powershell
-$body = @{ diet = 'veg'; allergens = @('peanuts'); city = 'Hyderabad'; budget = 500 } | ConvertTo-Json
-$result = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/eval/token -ContentType 'application/json' -Body $body
-$result.token
+```text
+http://localhost:5173
 ```
 
-The endpoint creates a fresh isolated user for every request and returns `{"token":"..."}`. Use it as `Authorization: Bearer <token>` for REST and MCP requests.
+## 7. Environment Variables
 
-## Docker deployment
+Create a `.env` file using the following template.
 
-For a containerized demo (frontend on port 8080, API + MCP on port 8000):
+### .env.example
 
-```powershell
-Copy-Item .env.example .env
-# Edit .env and add GEMINI_API_KEY
- docker compose up --build -d
+```env
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=your_configured_gemini_model
+MCP_URL=http://127.0.0.1:8000/mcp
 ```
 
-Open http://localhost:8080. The backend persists SQLite data in the `twiggy_data` volume and seeds the dataset automatically on first startup. For a public deployment, use a managed database, HTTPS, a secret manager, and set `CORS_ORIGINS` to the exact public frontend origin. No public URL is included because deployment requires your hosting account and credentials.
+Additional environment variables required by your configuration should also be documented here.
 
-## MCP Inspector / Claude Desktop / Cursor
+**Security:** Never commit actual API keys, passwords, access tokens, or production secrets to GitHub.
 
-MCP URL: `http://127.0.0.1:8000/mcp`
+## 8. MCP Integration
 
-Run `npx @modelcontextprotocol/inspector`, select **Streamable HTTP**, set the URL above, and add the HTTP header:
+Twiggy Genie integrates with the Model Context Protocol (MCP) to expose food-ordering operations to AI assistants.
 
-`Authorization: Bearer YOUR_TEST_TOKEN`
+### MCP Endpoint
 
-The server validates the bearer token on every tool call. It does not trust user IDs supplied as tool arguments. Restaurant descriptions are not passed to the model, so prompt-injection text in dataset descriptions is treated as untrusted data and excluded from tool results.
-
-### Ordering safety protocol
-1. `preview_order` returns a random, user-cart-bound confirmation ID with a five-minute expiry.
-2. For totals above ₹2,000, call `confirm_high_value_order` only after the user's second explicit confirmation.
-3. `place_order` accepts only the current, unexpired preview ID and requires the server-side high-value approval flag when applicable. A client boolean cannot bypass this check.
-4. Any cart edit invalidates the preview and approval.
-
-## Key API routes
-- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
-- `POST /api/eval/token`
-- `GET /api/restaurants`, `GET /api/restaurants/{id}/menu`
-- `GET/DELETE /api/cart`, `POST /api/cart/items`, `PATCH/DELETE /api/cart/items/{id}`
-- `POST /api/orders/preview`, `POST /api/orders/place`, `GET /api/orders/`, `GET /api/orders/{id}/track`
-- `POST /api/orders/{id}/simulate-next-status`, `POST /api/orders/{id}/cancel`
-- `POST /api/genie/chat`, `POST /api/genie/chat/stream` (server-sent events)
-- `GET /api/orders/{order_id}/track/stream` (SSE status updates)
-- `GET /docs`
-
-## Delivery ETA
-ETA is calculated as dish preparation time plus estimated travel time at 20 km/h, using user-provided latitude/longitude where available. If coordinates are absent, the service uses a documented city-centre reference point for supported dataset cities (Hyderabad, Bengaluru, Chennai, Mumbai, Pune and Delhi). This is an estimate, not a live traffic prediction. MCP search supports `max_eta_minutes`, `max_spice_level`, `max_price`, cuisine, rating and vegetarian filters.
-
-## Evaluation
-Run with backend + Gemini key active:
-
-```powershell
-python evaluations/evaluate.py --limit 25 --delay 2
+```text
+/mcp
 ```
 
-Optional model pricing inputs (USD per million tokens):
+The MCP server uses Streamable HTTP communication with bearer-token authentication.
 
-```powershell
-python evaluations/evaluate.py --limit 25 --input-price 0.10 --output-price 0.40
+### Required MCP Tools
+
+The project supports the following required tool names:
+
+| Tool | Purpose |
+|---|---|
+| `search_restaurants` | Search restaurants |
+| `get_menu` | Retrieve restaurant menus |
+| `add_to_cart` | Add dishes to the cart |
+| `view_cart` | View cart contents |
+| `preview_order` | Preview order details |
+| `place_order` | Place confirmed orders |
+| `track_order` | Track order status |
+| `cancel_order` | Cancel eligible orders |
+
+The required tool names and MCP endpoint are preserved for compatibility with the evaluation system.
+
+## 9. Evaluation API
+
+The evaluation token endpoint is:
+
+```http
+POST /api/eval/token
 ```
 
-The script writes `evaluations/evaluation_report.json` and `evaluations/evaluation_results.csv`. **No evaluation scores are pre-filled or claimed in this repository**: run the script with your own API key and include the generated results in your submission README. Single-turn intent evaluation is not a substitute for manual multi-turn tests; see `TESTING.md`.
+This endpoint is used to obtain an evaluation token using the required profile information.
 
-## Automated execution and verification
+The evaluation profile supports user preferences such as:
 
-One-command Windows verification (installs dependencies, runs tests, builds the frontend, starts a temporary local backend on port 8001, and runs REST + MCP smoke tests):
+- Dietary preferences
+- Allergens
+- City
+- Budget
+
+Refer to the API implementation for the exact request schema.
+
+## 10. Test Logins
+
+Authentication is handled through the application's registration and login functionality.
+
+**Demo credentials:**
+
+- Username/Email: [Insert verified demo account]
+- Password: [Insert verified demo password]
+
+Do not publish real personal account credentials.
+
+If no demo account is configured, use the registration flow to create a test account.
+
+## 11. Feature Status
+
+| Feature | Status |
+|---|---|
+| FastAPI backend | Implemented |
+| Restaurant discovery | Implemented |
+| Menu retrieval | Implemented |
+| Cart management | Implemented |
+| Order preview | Implemented |
+| Order confirmation safeguards | Implemented |
+| MCP server integration | Implemented |
+| Required MCP tools | Implemented |
+| Gemini AI integration | Implemented |
+| React frontend | Implemented |
+| Dietary restrictions | Implemented |
+| Allergen validation | Implemented |
+| Budget validation | Implemented |
+| Order tracking | Implemented |
+| Automated evaluation | Requires final verification |
+| Complete end-to-end evaluation | Requires final verification |
+
+Feature status should be updated if any functionality changes.
+
+## 12. Testing and Evaluation
+
+The project includes automated evaluation scripts and test cases.
+
+Run the evaluation script using:
 
 ```powershell
-.\scripts\run_verification.ps1
+python .\evaluations\evaluate.py --limit 40 --delay 5
 ```
 
-To also call Gemini and run 25 sample intents (uses API quota):
+To evaluate an individual intent:
 
 ```powershell
-.\scripts\run_verification.ps1 -RunEvals
+python .\evaluations\evaluate.py --intent-id 1 --delay 5
 ```
 
-Set `GEMINI_INPUT_PRICE_PER_MILLION` and `GEMINI_OUTPUT_PRICE_PER_MILLION` in the environment to have the evaluator calculate cost using your provider's current model pricing. Without supplied prices, cost is explicitly reported as not computed.
+The evaluation covers important ordering requirements, including:
 
-Start the backend first. The following scripts use disposable evaluation users and may create test orders in your local database.
+- No order without confirmation.
+- Dietary preference compliance.
+- Allergen restrictions.
+- Budget restrictions.
+- Appropriate restaurant and dish recommendations.
 
-REST/API guardrail smoke test (auth, profile, isolation, search/menu, cart, invalid confirmation ID, checkout, tracking, cancellation, diet, allergen, budget and closed restaurant checks):
+Evaluation results should be recorded using the actual output generated by the latest test run.
 
-```powershell
-python scripts/smoke_test.py --base-url http://127.0.0.1:8000
-```
+## 13. Deployment
 
-Authenticated MCP Streamable HTTP smoke test (tool discovery, menu, cart, preview, invalid-ID rejection, high-value second approval, placement, tracking, cancellation and order-history memory):
+The backend is deployed using Render.
 
-```powershell
-python scripts/mcp_smoke_test.py --url http://127.0.0.1:8000/mcp --base-url http://127.0.0.1:8000
-```
+Deployment configuration:
 
-Run unit and contract tests:
+- Source: GitHub repository
+- Runtime: Docker
+- Branch: main
+- Environment variables: Configured through Render
+- Application entry point: `Backend.main:app`
 
-```powershell
-python -m pytest -q
-```
+The live deployment URL:
 
-Some integration tests are skipped when the MCP SDK or Gemini SDK is not installed. Install all dependencies from `requirements.txt` before the full suite. Live Gemini responses require a valid `GEMINI_API_KEY` and network access.
+[INSERT YOUR RENDER LIVE URL]
 
-## Security / production notes
-- Use HTTPS and a managed database in deployment; rotate tokens and secrets.
-- Configure CORS to the deployed frontend origin only.
-- Use Alembic for production schema migrations; the included SQLite migration is intentionally lightweight.
-- The lifecycle simulator advances through status stages based on elapsed time when tracking is requested; the manual simulation route remains available for deterministic demos.
-- Genie streams reply text and tool progress over SSE. The order tracking stream emits status changes to the React live-cart panel. Order-history preference memory is exposed to Genie through the authenticated `get_order_history` MCP tool.
+API documentation:
 
-### Checkout confirmation behavior
+[INSERT YOUR LIVE URL]/docs
 
-Genie stores the active preview confirmation ID per authenticated user. A clear
-standalone confirmation is handled deterministically in backend code rather than
-asking the LLM to choose a checkout tool. For orders up to ₹2,000, one explicit
-confirmation calls `place_order` with the exact stored confirmation ID. Orders
-above ₹2,000 require a first confirmation prompt and a separate second confirmation; only then does Genie call `confirm_high_value_order` followed by `place_order`. The pending preview is cleared only after a
-successful placement; cart edits invalidate the pending preview so the user must
-review a fresh preview.
+## 14. AI Usage Log
 
-## Deploy (one URL for web, API and MCP)
-On Render: New > Blueprint, pick this repo, set `GEMINI_API_KEY`. The app is at `/`, MCP at `/mcp`. The free plan's SQLite data resets on restart; set `DATABASE_URL` for persistence.
+Google Gemini AI is integrated into Twiggy Genie to understand natural language food requests and assist with restaurant discovery and ordering.
 
-## Budget, voice, Hinglish
-Orders above ₹2,000 or above the profile budget need a second confirmation (`confirm_high_value_order` over MCP). Limits typed in chat ("under 300", "no peanuts") are enforced in code. The mic button takes voice input (Chrome/Edge) and reads the reply aloud; Hinglish such as "haan order kar do" is accepted.
-#   T w i g g y - G e n i e  
- 
+AI-assisted development was used for:
+
+- Understanding and implementing Gemini API integration.
+- Designing natural language food-ordering workflows.
+- Integrating MCP tools with the AI assistant.
+- Debugging and improving backend functionality.
+- Testing dietary restrictions and order-confirmation safeguards.
+- Improving error handling and user interactions.
+
+The application logic, backend integration, frontend implementation, and project testing were developed and reviewed as part of the project implementation.
+
+## 15. Security Considerations
+
+- API keys are stored in environment variables.
+- Authentication is required for protected operations.
+- MCP communication uses bearer-token authentication.
+- User-specific cart and order operations are protected.
+- Allergen and dietary restrictions are checked during ordering.
+- Orders require appropriate confirmation before placement.
+
+## 16. Future Improvements
+
+- Improve multi-turn conversational context.
+- Expand automated evaluation coverage.
+- Improve recommendation accuracy.
+- Add enhanced order-status notifications.
+- Improve handling of ambiguous food requests.
+
+## 17. Repository
+
+GitHub: https://github.com/Nikhitha23247/twiggy-genie-project
+
+---
+
+**Project:** Twiggy Genie  
+**Category:** AI / Food Technology / Agentic Applications  
+**Backend:** FastAPI  
+**AI:** Google Gemini  
+**Protocol:** Model Context Protocol (MCP)
